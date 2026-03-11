@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Páscoa Lucrativa 2025</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3d1a11; 
+            --accent: #ffff00;  
+            --white: #ffffff;
+            --green: #28a745;
+            --gray: #f4f4f4;
+        }
+
+        /* Reset Geral */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--white); color: #333; line-height: 1.6; }
+
+        /* Utilitários de Espaçamento */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 60px 0; }
+
+        /* HERO - Topo da Página */
+        .hero { 
+            background-color: var(--primary); 
+            color: var(--white); 
+            text-align: center; 
+            padding: 40px 0 80px; 
+        }
+        .hero h1 { 
+            font-size: clamp(1.4rem, 5vw, 2.2rem); 
+            font-weight: 900; 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+            line-height: 1.2;
+        }
+        .highlight { color: var(--accent); }
+
+        /* VÍDEO RESPONSIVO */
+        .video-box {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            border: 4px solid var(--accent);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: #000;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Mantém 16:9 */
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        /* BOTÃO CTA */
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--green);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+        }
+        .btn-cta:active { transform: scale(0.95); }
+
+        /* SEÇÃO BENEFÍCIOS */
+        .benefits-grid { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 30px; 
+            align-items: center; 
+            margin-top: 40px;
+        }
+        .benefits-img { flex: 1; min-width: 300px; }
+        .benefits-img img { width: 100%; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .benefits-content { flex: 1; min-width: 300px; }
+        .benefit-item { display: flex; align-items: flex-start; margin-bottom: 20px; }
+        .benefit-item i { color: var(--green); font-size: 1.4rem; margin-right: 15px; margin-top: 4px; }
+
+        /* DEPOIMENTOS */
+        .testimonials { background-color: var(--gray); text-align: center; }
+        .testi-scroll { 
+            display: flex; 
+            gap: 20px; 
+            overflow-x: auto; 
+            padding: 20px 0;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .testi-scroll img { 
+            width: 280px; 
+            border-radius: 10px; 
+            scroll-snap-align: center;
+            flex-shrink: 0;
+        }
+
+        /* BÔNUS */
+        .bonus-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+            margin-top: 30px; 
+        }
+        .bonus-card { 
+            background: white; 
+            padding: 30px; 
+            border: 2px dashed var(--primary); 
+            border-radius: 15px; 
+            text-align: center; 
+        }
+        .bonus-card img { width: 120px; margin-bottom: 15px; }
+        .old-price { color: red; text-decoration: line-through; font-size: 0.9rem; }
+        .free { color: var(--green); font-weight: bold; }
+
+        /* GARANTIA */
+        .guarantee { text-align: center; background: #fff; }
+        .guarantee img { width: 150px; margin-bottom: 20px; }
+
+        /* FAQ */
+        .faq-box { max-width: 700px; margin: 0 auto; text-align: left; }
+        .faq-item { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; }
+        .faq-header { padding: 15px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; }
+        .faq-body { padding: 15px; display: none; background: #fcfcfc; border-top: 1px solid #ddd; }
+
+        /* FOOTER */
+        footer { background: var(--primary); color: #aaa; padding: 40px 20px; text-align: center; font-size: 0.8rem; }
+        .footer-links a { color: #fff; text-decoration: none; margin: 0 10px; }
+
+        /* WHATSAPP */
+        .whatsapp { position: fixed; bottom: 20px; right: 20px; width: 60px; z-index: 1000; }
+
+        /* AJUSTES PARA CELULAR */
+        @media (max-width: 600px) {
+            section { padding: 40px 0; }
+            .testi-scroll { padding-left: 20px; }
+            .benefits-img, .benefits-content { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <h1>TRANSFORME A <span class="highlight">PÁSCOA EM LUCRO</span> VENDENDO <span class="highlight">OVOS ARTESANAIS</span></h1>
+            
+            <div class="video-box">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube-nocookie.com/embed/wl4aMXqPswc?rel=0&controls=1" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <a href="https://pay.hotmart.com/Q98940605P?checkoutMode=10" class="btn-cta">QUERO COMEÇAR AGORA</a>
+        </div>
+    </header>
+
+    <section class="container">
+        <h2 style="text-align: center; color: var(--primary); margin-bottom: 30px;">POR QUE VENDER OVOS ARTESANAIS?</h2>
+        <div class="benefits-grid">
+            <div class="benefits-img">
+                <img src="https://pascoalucrativa2025.com.br/wp-content/uploads/2025/03/Screenshot-2022-03-22-at-17-49-18-OVOS-JPG-jpg-JPEG-Image-5508-%C3%97-3671-pixels-Scaled-17-e1647983575862-1.png-1-1.webp">
+            </div>
+            <div class="benefits-content">
+                <div class="benefit-item"><i class="fas fa-check-circle"></i> <p><strong>Alta Demanda:</strong> A Páscoa é a época mais lucrativa do ano.</p></div>
+                <div class="benefit-item"><i class="fas fa-check-circle"></i> <p><strong>Baixo Custo:</strong> Use utensílios que você já tem em casa.</p></div>
+                <div class="benefit-item"><i class="fas fa-check-circle"></i> <p><strong>Lucro Rápido:</strong> Recupere seu investimento logo nas primeiras vendas.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">QUEM JÁ ESTÁ LUCRANDO</h2>
+            <div class="testi-scroll">
+                <img src="https://pascoalucrativa2025.com.br/wp-content/uploads/2025/03/pv-3.png-1-1.webp">
+                <img src="https://pascoalucrativa2025.com.br/wp-content/uploads/2025/03/pv-2.png-1-1.webp">
+                <img src="https://pascoalucrativa2025.com.br/wp-content/uploads/2025/03/pv-1.png-1-1.webp">
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 style="text-align: center; margin-bottom: 30px;">BÔNUS EXCLUSIVOS</h2>
+        <div class="bonus-grid">
+            <div class="bonus-card">
+                <img src="https://pascoalucrativa2025.com.br/wp-content/uploads/2025/03/images-_4_-_1_.jpg-1-1.webp">
+                <h3>Embalagens</h3>
+                <p class="old-price">De R$ 67</p> <p class="free">GRÁTIS</p>
+            </div>
+            <div class="bonus-card">
+                <img src="https://pascoalucrativa2025.com.br/wp-content/uploads/2025/03/download-_4_-_1_.jpeg-1-1.webp">
+                <h3>Temperagem</h3>
+                <p class="old-price">De R$ 97</p> <p class="free">GRÁTIS</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee container">
+        <img src="https://pascoalucrativa2025.com.br/wp-content/uploads/2025/03/Selo-de-Garantia-de-7-Dias-PNG-Transparente-Sem-Fundo-2048x2048-1-1-1.webp">
+        <h2>7 DIAS DE GARANTIA</h2>
+        <p>Se não gostar, devolvemos seu dinheiro integralmente.</p>
+        <br>
+        <a href="https://pay.hotmart.com/Q98940605P?checkoutMode=10" class="btn-cta" style="background: var(--primary);">GARANTIR MINHA VAGA</a>
+    </section>
+
+    <section class="container" style="padding-bottom: 80px;">
+        <h2 style="text-align: center; margin-bottom: 30px;">FAQ</h2>
+        <div class="faq-box">
+            <div class="faq-item">
+                <div class="faq-header">Como recebo o guia? <i class="fas fa-plus"></i></div>
+                <div class="faq-body">O acesso é enviado por e-mail logo após o pagamento.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">O livro é físico? <i class="fas fa-plus"></i></div>
+                <div class="faq-body">Não, é um guia digital (E-book) para acesso imediato.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Privacidade</a> | <a href="#">Termos</a>
+        </div>
+        <p>© 2025 Páscoa Lucrativa. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://api.whatsapp.com/send?phone=5531994114606" class="whatsapp" target="_blank">
+        <img src="https://app.clicopy.com.br/icons/WhatsApp.webp" width="60">
+    </a>
+
+    <script>
+        // Lógica simples do FAQ
+        document.querySelectorAll('.faq-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const body = header.nextElementSibling;
+                body.style.display = body.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    </script>
+</body>
+</html>
